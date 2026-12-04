@@ -1,6 +1,6 @@
 # STARTUP ARENA — IR 발표용 슬라이드 웹사이트 (팀 장 제외판)
 
-> 이 저장소(`startuparena_01`)는 원본 덱(`startuparena`)에서 **20번 팀 장만 뺀 판**입니다. 나머지 내용은 원본과 같습니다.
+> 이 저장소(`startuparena_01`)는 원본 덱(`startuparena`)에서 **20번 팀 장을 빼고, 발표 대본 페이지(`/script`)도 없앤 판**입니다. 나머지 내용은 원본과 같습니다.
 
 `스타트업아레나_IR_피치덱_v2_Pretendard.pdf` 내용을 발표 흐름에 맞게 다시 짠 웹 슬라이드입니다.
 PDF 한 쪽을 한 장으로 옮기지 않고, **한 장에 메시지 하나**만 크게 두었습니다. 내용은 클리커를 누를 때마다 차례로 나옵니다.
@@ -56,50 +56,15 @@ npm run build && npm start   # http://localhost:3100
 - 1920×1080 무대를 화면 크기에 맞춰 늘리고 줄이므로 어떤 프로젝터 해상도에서도 배치가 같습니다.
 - 마우스를 멈추면 아래 조작 막대, 좌우 넘김 블록, 커서가 숨겨집니다(청중 화면에는 안 보임).
 
-## 발표 대본 (`/script`, 암호 잠금)
-
-- 주소: `http://localhost:3100/script` (발표자 화면 위쪽 `발표 대본 ↗`으로도 열림). 암호를 넣어야 열립니다.
-- 대본은 AES-GCM(256비트) + PBKDF2-SHA256(60만 회)로 잠긴 값(`lib/script.enc.ts`)만 사이트에 들어가고, 암호를 넣으면 브라우저 안에서만 풀립니다. 암호는 어느 파일에도 적혀 있지 않습니다.
-- 장마다 말할 문장, `→` 누를 자리, 예상 시간·누적 시간이 있습니다. 덱 창이 열려 있으면 덱이 넘어갈 때 그 장 대본으로 따라가고, `덱에 띄우기`로 덱을 그 장으로 보낼 수 있습니다.
-- 대본 고치기: 원문 `content/script.md`를 고친 뒤 `SCRIPT_PASSWORD='<암호>' node scripts/encrypt-script.mjs` → `npm run build`. 원문 폴더 `content/`는 배포에서 빠집니다(`.vercelignore`).
-- `http://172.x.x.x:3100`처럼 https가 아닌 다른 기기 주소에서는 브라우저가 암호 기능을 막아 열리지 않습니다. 이 컴퓨터(`localhost`)나 https 배포 주소에서 여세요.
-
-## 직접 해 볼 수 있는 것
-
-| 장 | 해 볼 수 있는 것 |
-| --- | --- |
-| 5 세 고객의 변화 | 이점 옆 `시연 n` 버튼 → 해당 시연으로 이동 |
-| 6 제품 한눈에 | 카드를 누르면 해당 시연으로 이동 |
-| 7 입장 | `직접 입력해 보기` → 코드 `NURI26`과 닉네임 입력 |
-| 10 발표 덱 · 12 강사 콘솔 | 썸네일·디자인·내보내기, +분·공지·배정·관전·다음 섹션 버튼 |
-| 11 심사 | 심사 슬라이더를 움직이면 순위가 바로 바뀜 |
-| 13 시장 | 단가 기준(운영 중 계약 2,000만 원 / 외부 제안서 1,000만 원) 전환 → TAM·SAM 다시 계산 |
-| 15 매출 시뮬레이터 | 2027·2028 계획, 2029 SOM 프리셋과 슬라이더 |
-| 16 BMC | 위의 `1 대학 예산 → 2 캠프 → 3 강사 확산` 버튼 (→ 로도 차례로 켜짐) |
-
-## 수정할 곳
-
-- 사업 수치: `lib/data.ts` (PDF 값 그대로)
-- 슬라이드 순서 · 장 · 제목 · 발표자 노트: `lib/slides.ts`
-- 슬라이드 화면: `components/slides/*`, 시연: `components/sims/*`
-- 공통 틀: `components/ui/Frame.tsx` (장 표시줄 · 제목 · 형광펜 `Hl`), 단계: `components/ui/build.tsx` (`useSteps`, `Appear`)
 - 발표자 이름·소속: 표지(`Cover.tsx`) 아래 줄, 마무리(`Closing.tsx`) 감사합니다 아래
 
 ## 배포 · 저장소
 
-- 배포 주소: https://startuparena.vercel.app (Vercel 프로젝트 `startuparena`, 연결 정보는 이 폴더의 `.vercel`)
-- 저장소: https://github.com/nadrsunflower-ux/startuparena (공개). 발표 대본 원문 `content/`는 올리지 않습니다(`.gitignore`, `.vercelignore`).
+- 배포 주소: https://startuparena-01.vercel.app (Vercel 프로젝트 `startuparena-01`, 연결 정보는 이 폴더의 `.vercel`)
+- 저장소: https://github.com/nadrsunflower-ux/startuparena_01 (공개)
+- 폴더: `~/Developer/startuparena_01` (iCloud 바깥이라 파일이 내려가지 않습니다)
 - 다시 배포: 이 폴더에서 `vercel deploy --prod --yes`. 저장소에 올릴 때는 `git add -A` → `git commit` → `git push`.
-- git 데이터는 iCloud가 내려보내지 않도록 홈 폴더의 `Developer/startuparena.git`에 두었고, 이 폴더의 `.git`은 그 위치를 가리키는 파일입니다.
-- 커밋·배포 전에는 iCloud가 내려보낸 파일이 없는지 먼저 확인하세요(아래). 내려간 파일은 빈 파일로 올라갈 수 있습니다.
-
-## 주의: 바탕화면 iCloud 동기화
-
-이 폴더는 iCloud로 동기화되는 바탕화면 안에 있습니다. 저장 공간이 부족하면 macOS가 파일을 iCloud에만 남기고 기기에서 지워
-(Finder의 구름 아이콘, `ls -lO`의 `dataless`) `npm run build` · `npm start` 가 파일을 내려받느라 몇십 분씩 멈출 수 있습니다.
-
-- 발표 전에 Finder에서 `ir-site` 폴더를 오른쪽 클릭 → **다운로드 유지**(Keep Downloaded) 메뉴를 켜 두면 안전합니다. 메뉴가 없으면 시스템 설정 → Apple 계정 → iCloud → iCloud Drive에서 'Mac 저장 공간 최적화'를 끕니다.
-- 이미 멈췄다면 이 폴더에서 `find . -type f -not -path './.next/*' -print0 | xargs -0 -P 24 -n 64 cat > /dev/null` 로 전부 내려받은 뒤 다시 빌드합니다.
+- 원본 덱의 수정을 가져올 때: `git pull upstream main` (`upstream` = 원본 저장소). 팀 장·대본 관련 파일은 충돌이 날 수 있으니 이 판 쪽(팀 제외·대본 없음)을 유지합니다.
 
 ## 자료 출처
 

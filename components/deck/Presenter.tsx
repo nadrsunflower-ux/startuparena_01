@@ -70,9 +70,6 @@ export default function Presenter() {
             <span className={`h-2 w-2 rounded-full ${connected ? 'bg-success' : 'bg-white/40'}`} />
             {connected ? '덱과 연결됨' : '덱 창을 열어 두세요 (메인 화면에서 P)'}
           </span>
-          <a href="/script" target="arena-script" className="rounded-full bg-white/10 px-3 py-1 text-[13px] font-semibold text-white/80 transition hover:bg-white/20 hover:text-white">
-            발표 대본 ↗
-          </a>
         </div>
         <div className="flex items-center gap-6">
           <span className="mono text-[18px] text-white/60">{now}</span>

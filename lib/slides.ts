@@ -279,8 +279,7 @@ export const SLIDES: SlideMeta[] = [
 
 /**
  * 발표에서 뺀 장 (2026-12-03 사용자 요청: 검증 계획 · 투자 · 로드맵, 2026-12-04 이 덱(startuparena_01)에서는 팀도).
- * 팀을 다시 넣으려면 SLIDES 의 마무리 앞으로 옮기고, CHAPTERS 의 팀 줄과 index.tsx 의 Team 을 되살린 뒤
- * content/script.md 에 '## 20 팀' 을 넣고 마무리를 21로 바꿉니다.
+ * 팀을 다시 넣으려면 SLIDES 의 마무리 앞으로 옮기고, CHAPTERS 의 팀 줄과 index.tsx 의 Team 을 되살립니다.
  * 다시 넣으려면 SLIDES 의 원래 자리(검증 계획 · 로드맵은 시장 진입 다음, 투자는 팀 다음)로 옮기고
  * components/slides/index.tsx 에 Validation · Funding · Roadmap 을 다시 등록합니다. 컴포넌트 파일은 그대로 있습니다.
  */
