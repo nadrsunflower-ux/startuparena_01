@@ -12,7 +12,8 @@ export const CHAPTERS: { id: ChapterId; no: string; name: string }[] = [
   { id: 'market', no: '04', name: '시장·수익' },
   { id: 'compete', no: '05', name: '경쟁' },
   { id: 'growth', no: '06', name: '성장 계획' },
-  { id: 'team', no: '07', name: '팀' },
+  // 이 덱(startuparena_01)은 팀 장을 뺐습니다. 다시 넣으려면 아래 줄을 되살립니다.
+  // { id: 'team', no: '07', name: '팀' },
 ];
 
 export type SlideMeta = {
@@ -262,18 +263,6 @@ export const SLIDES: SlideMeta[] = [
     ],
   },
 
-  /* 07 팀 */
-  {
-    id: 'team',
-    chapter: 'team',
-    label: '팀',
-    title: '고객의 일을 해 본 사람과 제품을 만든 사람이 직접 운영합니다',
-    notes: [
-      '대표 이학준은 K대 캠퍼스타운에서 창업교육·창업보육을 3년 했습니다. 이 서비스를 사는 조직의 실무를 직접 했습니다.',
-      '개발 총괄(CTO) 유선화는 AI 기반 스타트업 대표로, 스타트업 아레나 전 기능을 기획하고 개발했습니다.',
-      '(→) 빈 자리는 2027년 3·4·10월 채용으로 채웁니다. 코드는 법인 설립과 함께 법인 귀속 계약을 맺습니다.',
-    ],
-  },
   {
     id: 'closing',
     chapter: null,
@@ -289,11 +278,24 @@ export const SLIDES: SlideMeta[] = [
 ];
 
 /**
- * 발표에서 뺀 장 (2026-12-03 사용자 요청: 검증 계획 · 투자 · 로드맵).
+ * 발표에서 뺀 장 (2026-12-03 사용자 요청: 검증 계획 · 투자 · 로드맵, 2026-12-04 이 덱(startuparena_01)에서는 팀도).
+ * 팀을 다시 넣으려면 SLIDES 의 마무리 앞으로 옮기고, CHAPTERS 의 팀 줄과 index.tsx 의 Team 을 되살린 뒤
+ * content/script.md 에 '## 20 팀' 을 넣고 마무리를 21로 바꿉니다.
  * 다시 넣으려면 SLIDES 의 원래 자리(검증 계획 · 로드맵은 시장 진입 다음, 투자는 팀 다음)로 옮기고
  * components/slides/index.tsx 에 Validation · Funding · Roadmap 을 다시 등록합니다. 컴포넌트 파일은 그대로 있습니다.
  */
 export const REMOVED_SLIDES: SlideMeta[] = [
+  {
+    id: 'team',
+    chapter: 'team',
+    label: '팀',
+    title: '고객의 일을 해 본 사람과 제품을 만든 사람이 직접 운영합니다',
+    notes: [
+      '대표 이학준은 K대 캠퍼스타운에서 창업교육·창업보육을 3년 했습니다. 이 서비스를 사는 조직의 실무를 직접 했습니다.',
+      '개발 총괄(CTO) 유선화는 AI 기반 스타트업 대표로, 스타트업 아레나 전 기능을 기획하고 개발했습니다.',
+      '(→) 빈 자리는 2027년 3·4·10월 채용으로 채웁니다. 코드는 법인 설립과 함께 법인 귀속 계약을 맺습니다.',
+    ],
+  },
   {
     id: 'validation',
     chapter: 'growth',

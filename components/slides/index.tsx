@@ -14,7 +14,6 @@ import BMC from './BMC';
 import Competition from './Competition';
 import Moat from './Moat';
 import GTM from './GTM';
-import Team from './Team';
 import Closing from './Closing';
 import JoinSim from '@/components/sims/JoinSim';
 import MatchSim from '@/components/sims/MatchSim';
@@ -44,6 +43,5 @@ export const SLIDE_COMPONENTS: Record<string, ComponentType> = {
   competition: Competition,
   moat: Moat,
   gtm: GTM,
-  team: Team,
   closing: Closing,
 };

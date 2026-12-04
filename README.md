@@ -1,4 +1,6 @@
-# STARTUP ARENA — IR 발표용 슬라이드 웹사이트
+# STARTUP ARENA — IR 발표용 슬라이드 웹사이트 (팀 장 제외판)
+
+> 이 저장소(`startuparena_01`)는 원본 덱(`startuparena`)에서 **20번 팀 장만 뺀 판**입니다. 나머지 내용은 원본과 같습니다.
 
 `스타트업아레나_IR_피치덱_v2_Pretendard.pdf` 내용을 발표 흐름에 맞게 다시 짠 웹 슬라이드입니다.
 PDF 한 쪽을 한 장으로 옮기지 않고, **한 장에 메시지 하나**만 크게 두었습니다. 내용은 클리커를 누를 때마다 차례로 나옵니다.
@@ -15,7 +17,7 @@ npm run build && npm start   # http://localhost:3100
 
 배포가 필요하면 이 폴더에서 `npx vercel` 로 올릴 수 있습니다(모든 페이지가 정적 생성됩니다).
 
-## 구성 (7개 장 · 21장)
+## 구성 (6개 장 · 20장)
 
 | 장 | 슬라이드 | 핵심 메시지 |
 | --- | --- | --- |
@@ -26,9 +28,9 @@ npm run build && npm start   # http://localhost:3100
 | 04 시장·수익 | 13 시장 · 14 비즈니스 모델 · 15 매출 시뮬레이터 · 16 비즈니스 모델 캔버스 | 서울 14억 → 전국 129억, 대학은 1년 치를 한 번에 사고 강사는 매달 씀 |
 | 05 경쟁 | 17 경쟁 비교 · 18 오래가는 것 | 경쟁사는 강사·콘텐츠를, 우리는 운영 시스템을 팖 |
 | 06 성장 계획 | 19 성장계획(시장 진입) | 대학 2곳 계약 완료 → 6곳 이상 목표 → 캠퍼스타운·ANCHOR 대학 → 강사·운영사 라이선스 |
-| 07 팀 | 20 팀 · 21 마무리 | 대표 이학준(고객의 일을 해 본 사람) + CTO 유선화(제품을 만든 사람) |
+| — | 20 마무리 | 창업 교육에 AI가 붙어야 하는 시대 → 사업계획이 남는 시스템 (QR로 데모 캠프 입장) |
 
-검증 계획·투자·로드맵 장은 2026-12-03에 발표에서 뺐습니다. 내용은 `lib/slides.ts`의 `REMOVED_SLIDES`와 `components/slides/Validation.tsx`·`Funding.tsx`·`Roadmap.tsx`에 남아 있습니다.
+팀 장은 이 판에서 뺐습니다(`REMOVED_SLIDES`·`Team.tsx`에 남아 있음). 검증 계획·투자·로드맵 장은 2026-12-03에 발표에서 뺐습니다. 내용은 `lib/slides.ts`의 `REMOVED_SLIDES`와 `components/slides/Validation.tsx`·`Funding.tsx`·`Roadmap.tsx`에 남아 있습니다.
 
 모든 장 맨 위에 지금 어느 장(章)인지 표시됩니다.
 
@@ -81,7 +83,7 @@ npm run build && npm start   # http://localhost:3100
 - 슬라이드 순서 · 장 · 제목 · 발표자 노트: `lib/slides.ts`
 - 슬라이드 화면: `components/slides/*`, 시연: `components/sims/*`
 - 공통 틀: `components/ui/Frame.tsx` (장 표시줄 · 제목 · 형광펜 `Hl`), 단계: `components/ui/build.tsx` (`useSteps`, `Appear`)
-- 발표자 이름·소속: 표지(`Cover.tsx`) 아래 줄, 팀(`Team.tsx`) 카드, 마무리(`Closing.tsx`) 감사합니다 아래
+- 발표자 이름·소속: 표지(`Cover.tsx`) 아래 줄, 마무리(`Closing.tsx`) 감사합니다 아래
 
 ## 배포 · 저장소
 
